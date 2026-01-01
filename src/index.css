@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'leaflet/dist/leaflet.css';
+
+/* Fix Leaflet z-index to stay below UI overlays */
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+  z-index: 0 !important;
+}
+
+.leaflet-control {
+  z-index: 5 !important;
+}
+
+@layer base {
+  :root {
+    /* Primary - lime green brand color */
+    --primary: 68 77% 55%;
+    --primary-foreground: 0 0% 10%;
+    --primary-light: 68 77% 70%;
+    
+    /* Background - pure white */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 20%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+    
+    /* Secondary - soft grey */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 20%;
+    
+    /* Muted for subtle elements */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    
+    /* Accent - light lime tint */
+    --accent: 68 50% 95%;
+    --accent-foreground: 68 77% 30%;
+    
+    /* Status colors - vibrant and meaningful */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    --pending: 38 92% 50%;
+    --pending-foreground: 0 0% 10%;
+    --completed: 142 71% 45%;
+    --completed-foreground: 0 0% 100%;
+    --confirmed: 217 91% 60%;
+    --confirmed-foreground: 0 0% 100%;
+    
+    /* Service category colors - distinct and vibrant */
+    --service-plumber: 210 100% 50%;
+    --service-electrician: 45 100% 50%;
+    --service-carpenter: 25 85% 55%;
+    --service-painter: 280 65% 60%;
+    --service-hvac: 160 84% 39%;
+    --service-handyman: 220 15% 50%;
+    
+    /* Destructive - red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders and inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 68 77% 55%;
+    
+    --radius: 0.75rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.08), 0 1px 2px -1px hsl(0 0% 0% / 0.08);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.08);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.08), 0 4px 6px -4px hsl(0 0% 0% / 0.08);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 15% 30%;
+    --sidebar-primary: 68 77% 55%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 68 50% 95%;
+    --sidebar-accent-foreground: 68 77% 30%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 68 77% 55%;
+  }
+
+  .dark {
+    /* Primary - lime green brand color */
+    --primary: 68 77% 55%;
+    --primary-foreground: 0 0% 10%;
+    --primary-light: 68 77% 40%;
+    
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+    
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 95%;
+    
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 95%;
+    
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 65%;
+    
+    --accent: 68 30% 20%;
+    --accent-foreground: 68 77% 70%;
+    
+    /* Status colors - vibrant for dark mode */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    --pending: 38 92% 50%;
+    --pending-foreground: 0 0% 10%;
+    --completed: 142 71% 45%;
+    --completed-foreground: 0 0% 100%;
+    --confirmed: 217 91% 60%;
+    --confirmed-foreground: 0 0% 100%;
+    
+    /* Destructive - red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 68 77% 55%;
+    
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 68 77% 55%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 68 30% 20%;
+    --sidebar-accent-foreground: 68 77% 70%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 68 77% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .app-header {
+    @apply bg-primary text-primary-foreground px-4 py-4 font-semibold text-lg;
+  }
+  
+  .stats-card {
+    @apply bg-card rounded-xl p-4 shadow-card border border-border;
+  }
+  
+  .service-icon {
+    @apply w-14 h-14 rounded-full flex items-center justify-center;
+  }
+  
+  .provider-card {
+    @apply bg-card rounded-xl p-4 shadow-card border border-border;
+  }
+  
+  .activity-card {
+    @apply bg-card rounded-xl p-4 shadow-card border border-border;
+  }
+  
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-card border-t border-border px-4 py-2 flex justify-around items-center;
+  }
+  
+  .bottom-nav-item {
+    @apply flex flex-col items-center gap-1 py-2 px-3 rounded-lg transition-colors;
+  }
+  
+  .bottom-nav-item.active {
+    @apply text-primary;
+  }
+  
+  .bottom-nav-item:not(.active) {
+    @apply text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  
+  .content-padding-bottom {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
